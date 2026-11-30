@@ -296,7 +296,7 @@ buildFx();
   const audio = $("#bgm"), btn = $("#musicBtn");
   fetch("audio/music.mp3", { method: "HEAD" }).then(r => {
     if (!r.ok) return;
-    audio.src = "audio/music.mp3";
+    audio.src = "music.mp3";
     btn.hidden = false;
   }).catch(() => {});
   btn.addEventListener("click", () => {
