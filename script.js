@@ -7,7 +7,7 @@
    3. Stage navigation
    4. Stage behaviours (gallery, messages, envelope, letter)
    5. Floating petals & hearts
-   6. Music (optional)
+   6. Background music (hidden button, starts on first interaction)
    The letters themselves are in index.html (search for "LETTER").
    ========================================================== */
 
@@ -289,20 +289,45 @@ function spawnHeartBurst() {
 }
 buildFx();
 
-/* ---------- 6. MUSIC (optional) ----------
-   To add music: put a file at  audio/music.mp3  . A small ♪ button will appear.
-   Music never starts by itself. */
+/* ---------- 6. BACKGROUND MUSIC (hidden button, starts on first interaction) ---------- */
 (function () {
   const audio = $("#bgm"), btn = $("#musicBtn");
-  fetch("audio/music.mp3", { method: "HEAD" }).then(r => {
-    if (!r.ok) return;
-    audio.src = "music.mp3";
-    btn.hidden = false;
-  }).catch(() => {});
-  btn.addEventListener("click", () => {
-    if (audio.paused) { audio.play().then(() => { btn.classList.add("playing"); btn.setAttribute("aria-label", "Pause music"); }).catch(() => {}); }
-    else { audio.pause(); btn.classList.remove("playing"); btn.setAttribute("aria-label", "Play music"); }
-  });
+  if (!audio) return;
+
+  if (btn) {
+    btn.hidden = true;
+    btn.style.display = "none";
+  }
+
+  const musicSrc = "music.mp3";
+  audio.src = musicSrc;
+  audio.preload = "auto";
+  audio.volume = 0.4;
+
+  let started = false;
+
+  async function tryStartMusic() {
+    if (started || !audio.paused) return;
+    try {
+      await audio.play();
+      started = true;
+      cleanupListeners();
+    } catch (_) {
+      // Browser may still block until a user gesture occurs
+    }
+  }
+
+  function cleanupListeners() {
+    document.removeEventListener("click", tryStartMusic);
+    document.removeEventListener("touchstart", tryStartMusic);
+    document.removeEventListener("keydown", tryStartMusic);
+  }
+
+  // Attempt immediately, then on first user interaction
+  tryStartMusic();
+  document.addEventListener("click", tryStartMusic, { passive: true });
+  document.addEventListener("touchstart", tryStartMusic, { passive: true });
+  document.addEventListener("keydown", tryStartMusic, { passive: true });
 })();
 
 /* ---------- START ---------- */
