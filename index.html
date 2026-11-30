@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1630">
+<title>Our Beautiful Journey — Shah Alam &amp; Iffat</title>
+<link rel="preload" href="fonts/NotoSerifBengali.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     SVG DEFINITIONS: Kath Golap (plumeria) flower, used as decoration
+     ============================================================ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="kgPetal" cx="50%" cy="85%" r="95%">
+      <stop offset="0" stop-color="#f4cf6a"/>
+      <stop offset=".35" stop-color="#fff6e6"/>
+      <stop offset="1" stop-color="#fff"/>
+    </radialGradient>
+    <linearGradient id="kgBlush" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#f4b8c8" stop-opacity="0"/>
+      <stop offset="1" stop-color="#f4b8c8" stop-opacity=".85"/>
+    </linearGradient>
+    <symbol id="kg" viewBox="-50 -50 100 100">
+      <g id="kgp">
+        <path d="M0 0 C-17 -10 -21 -33 -5 -47 C9 -40 17 -22 0 0Z" fill="url(#kgPetal)"/>
+        <path d="M0 0 C-17 -10 -21 -33 -5 -47 C9 -40 17 -22 0 0Z" fill="url(#kgBlush)"/>
+      </g>
+      <use href="#kgp" transform="rotate(72)"/>
+      <use href="#kgp" transform="rotate(144)"/>
+      <use href="#kgp" transform="rotate(216)"/>
+      <use href="#kgp" transform="rotate(288)"/>
+      <circle r="4" fill="#e8b043"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Floating petals / hearts are created here by script.js -->
+<div id="fx" aria-hidden="true"></div>
+
+<!-- ============================================================
+     TOP BAR: progress + music
+     ============================================================ -->
+<header id="topbar">
+  <div id="progress" role="progressbar" aria-label="Progress" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1">
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+  </div>
+  <button id="musicBtn" class="icon-btn" hidden aria-label="Play music" title="Play / pause music">♪</button>
+</header>
+<audio id="bgm" loop preload="none"></audio>
+
+<main id="app">
+
+<!-- ============================================================
+     STAGE 1 — THE FIRST SURPRISE
+     ============================================================ -->
+<section class="stage active" data-stage="0" aria-label="Welcome">
+  <div class="stage-inner center">
+    <div class="welcome-art reveal" style="--d:.1s">
+      <div class="photo-frame round tilt-l small">
+        <img class="photo" src="images/kath-golap-1.jpg" alt="Kath Golap flowers" data-hint="images/kath-golap-1.jpg">
+      </div>
+      <div class="gif-ring">
+        <img src="gifs/kath-golap-bloom.gif" alt="A softly glowing Kath Golap flower">
+      </div>
+      <div class="photo-frame round tilt-r small">
+        <img class="photo" src="images/kath-golap-3.jpg" alt="Red Kath Golap flower" data-hint="images/kath-golap-3.jpg">
+      </div>
+    </div>
+
+    <h1 class="en title reveal" style="--d:.5s">Hello, My Favorite Person ❤️</h1>
+
+    <p class="bn lead reveal" style="--d:.9s">তোমার জন্য সাজানো এই ছোট্ট পৃথিবীতে,<br>আজ শুধু ভালোবাসার গল্পই লেখা থাক।</p>
+
+    <p class="en sub reveal" style="--d:1.3s">Welcome to our six-month journey.</p>
+
+    <div class="actions reveal" style="--d:1.7s">
+      <button class="btn primary" data-next>Enter My Little World ❤️</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STAGE 2 — OUR STORY BEGINS
+     ============================================================ -->
+<section class="stage" data-stage="1" aria-label="Our story begins">
+  <div class="stage-inner center">
+    <h2 class="en eyebrow reveal" style="--d:.1s">Our Story Begins</h2>
+
+    <div class="frame-wrap reveal" style="--d:.3s">
+      <svg class="deco d-tl" viewBox="-50 -50 100 100"><use href="#kg"/></svg>
+      <svg class="deco d-br" viewBox="-50 -50 100 100"><use href="#kg"/></svg>
+      <div class="photo-frame gold">
+        <img class="photo" src="images/wedding-main.jpg" alt="Our wedding day" data-hint="images/wedding-main.jpg">
+      </div>
+    </div>
+
+    <p class="en msg reveal" style="--d:.7s">On 31 May 2026, a beautiful chapter of my life began.</p>
+    <p class="en msg soft reveal" style="--d:1s">That day, I began a journey filled with shared memories, quiet happiness, and a lifetime of possibilities.</p>
+
+    <p class="bn msg bn-block reveal" style="--d:1.4s">একটি দিনের সেই শুভ সূচনা থেকে,<br>আজ ছয় মাসের পথচলা—<br>প্রতিটি স্মৃতির পাতায় তুমি,<br>প্রতিটি আগামীতে তোমারই অপেক্ষা।</p>
+
+    <div class="actions reveal" style="--d:1.8s">
+      <button class="btn ghost" data-prev>← Back</button>
+      <button class="btn primary" data-next>Let’s Remember Our Beautiful Moments</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STAGE 3 — MEMORY GALLERY  (photos & captions: see GALLERY in script.js)
+     ============================================================ -->
+<section class="stage" data-stage="2" aria-label="Memory gallery">
+  <div class="stage-inner center">
+    <h2 class="en eyebrow reveal" style="--d:.1s">Our Memory Gallery</h2>
+
+    <div class="frame-wrap gallery-wrap reveal" style="--d:.3s">
+      <svg class="deco d-tl" viewBox="-50 -50 100 100"><use href="#kg"/></svg>
+      <svg class="deco d-br" viewBox="-50 -50 100 100"><use href="#kg"/></svg>
+      <div class="photo-frame gold" id="galleryFrame">
+        <img id="galleryImg" class="photo" alt="A memory of ours" src="">
+      </div>
+    </div>
+
+    <div id="galleryCount" class="count en reveal" style="--d:.5s">1 / 1</div>
+
+    <div id="captionBn" class="bn cap reveal" style="--d:.6s"></div>
+    <div id="captionEn" class="en cap soft reveal" style="--d:.7s"></div>
+
+    <div class="actions reveal" style="--d:.9s">
+      <button class="btn ghost" id="galPrev">← Previous</button>
+      <button class="btn primary" id="galNext">Show Me Another Memory</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STAGE 4 — THE FLOWERS (photos: images/flower-1.jpg ... flower-6.jpg)
+     ============================================================ -->
+<section class="stage" data-stage="3" aria-label="Flowers for you">
+  <div class="stage-inner center">
+    <h2 class="bn eyebrow bn-title reveal" style="--d:.1s">ফুলগুলো সব ফুলের জন্য</h2>
+
+    <div class="flower-grid">
+      <div class="photo-frame gold tile reveal" style="--d:.3s"><img class="photo" src="images/flower-1.jpg" alt="Sunflowers" data-hint="images/flower-1.jpg"></div>
+      <div class="photo-frame gold tile reveal" style="--d:.5s"><img class="photo" src="images/flower-2.jpg" alt="Pink hibiscus" data-hint="images/flower-2.jpg"></div>
+      <div class="photo-frame gold tile reveal" style="--d:.7s"><img class="photo" src="images/flower-3.jpg" alt="Orange ixora" data-hint="images/flower-3.jpg"></div>
+      <div class="photo-frame gold tile reveal" style="--d:.9s"><img class="photo" src="images/flower-4.jpg" alt="Ixora at night" data-hint="images/flower-4.jpg"></div>
+      <div class="photo-frame gold tile reveal" style="--d:1.1s"><img class="photo" src="images/flower-5.jpg" alt="Yellow flowers" data-hint="images/flower-5.jpg"></div>
+      <div class="photo-frame gold tile reveal" style="--d:1.3s"><img class="photo" src="images/flower-6.jpg" alt="White flowers" data-hint="images/flower-6.jpg"></div>
+    </div>
+
+    <p class="bn msg bn-block reveal" style="--d:1.7s">যে নিজেই আমার জীবনের<br>সবচেয়ে সুন্দর ফুল,<br>এই ফুলগুলো সব তারই জন্য।</p>
+    <p class="en msg soft reveal" style="--d:2.1s">Every one of these flowers is for the loveliest flower in my life.</p>
+
+    <div class="actions reveal" style="--d:2.4s">
+      <button class="btn ghost" data-prev>← Back</button>
+      <button class="btn primary" data-next>Little Things I Want You to Know</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STAGE 5 — LITTLE MESSAGES OF LOVE  (messages: see MESSAGES in script.js)
+     ============================================================ -->
+<section class="stage" data-stage="4" aria-label="Little messages of love">
+  <div class="stage-inner center">
+    <h2 class="en eyebrow reveal" style="--d:.1s">Little Things I Want You to Know</h2>
+    <div id="msgStack" class="msg-stack"></div>
+    <div class="actions reveal" style="--d:.5s">
+      <button class="btn ghost" data-prev>← Back</button>
+      <button class="btn primary" id="msgNext">One More Little Surprise</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STAGE 6 — A SPECIAL MOMENT (envelope)
+     ============================================================ -->
+<section class="stage quiet" data-stage="5" aria-label="A special moment">
+  <div class="stage-inner center">
+    <p class="en msg reveal" style="--d:.2s">After all these little surprises, there is something I have been saving just for you.</p>
+    <p class="bn msg bn-block reveal" style="--d:.7s">এতক্ষণ তোমাকে আমাদের কিছু স্মৃতি দেখালাম।<br>এবার তোমাকে বলতে চাই,<br>আমার হৃদয়ে জমে থাকা কিছু কথা।</p>
+
+    <div class="envelope-scene reveal" style="--d:1.1s">
+      <div class="photo-frame round ring tl"><img class="photo" src="images/kath-golap-1.jpg" alt="" data-hint="images/kath-golap-1.jpg"></div>
+      <div class="photo-frame round ring tr"><img class="photo" src="images/kath-golap-2.jpg" alt="" data-hint="images/kath-golap-2.jpg"></div>
+      <div class="photo-frame round ring bl"><img class="photo" src="images/kath-golap-6.jpg" alt="" data-hint="images/kath-golap-6.jpg"></div>
+      <div class="photo-frame round ring br"><img class="photo" src="images/kath-golap-5.jpg" alt="" data-hint="images/kath-golap-5.jpg"></div>
+
+      <div id="envelope" class="envelope" aria-hidden="true">
+        <div class="env-back"></div>
+        <div class="env-letter"><span>❤️</span></div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+        <svg class="env-seal" viewBox="-50 -50 100 100"><use href="#kg"/></svg>
+      </div>
+    </div>
+
+    <div class="actions reveal" style="--d:1.5s">
+      <button class="btn ghost" data-prev>← Back</button>
+      <button class="btn primary" id="openLetter">Open My Letter 💌</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STAGE 7 — THE FINAL LOVE LETTER  (edit the letters below)
+     ============================================================ -->
+<section class="stage letter-stage" data-stage="6" aria-label="Love letter">
+  <div class="stage-inner center">
+    <div class="lang-switch reveal" style="--d:.1s" role="tablist" aria-label="Letter language">
+      <button id="tabBn" class="tab active" role="tab" aria-selected="true">বাংলা চিঠি</button>
+      <button id="tabEn" class="tab" role="tab" aria-selected="false">English Letter</button>
+    </div>
+
+    <article class="paper reveal" style="--d:.3s">
+      <img class="paper-flower" src="gifs/kath-golap-bloom.gif" alt="">
+
+      <!-- ---------- BENGALI LETTER ---------- -->
+      <div id="letterBn" class="letter bn active" lang="bn">
+        <p>প্রিয় ইফফাত,</p>
+        <p>আজ আমাদের একসঙ্গে পথচলার ছয় মাস পূর্ণ হলো।</p>
+        <p>সময়কে যদি কেবল দিন আর মাসের হিসাবে মাপা যায়, তবে এই ছয় মাস হয়তো খুব দীর্ঘ নয়। কিন্তু আমার হৃদয়ের কাছে এর প্রতিটি দিন, প্রতিটি স্মৃতি, প্রতিটি অনুভূতি অমূল্য।</p>
+        <p>তোমাকে পাশে পেয়ে আমি বুঝেছি, ভালোবাসা শুধু বিশেষ কোনো দিনের আয়োজন নয়। ভালোবাসা হলো প্রতিদিনের ছোট ছোট যত্ন, নীরব বোঝাপড়া, আর একে অপরের কাছে ফিরে আসার নিশ্চয়তা।</p>
+        <p>তোমার হাসিটা ভীষণ নান্দনিক। ওই হাসি দেখলে মনটা যেমন হালকা হয়ে যায়, তেমনি তোমার হাতের নুডলসটাও ছিল দারুণ—যেন ছোট্ট একটা খুশির মুহূর্ত। এমন সাধারণ সময়গুলোই আমার কাছে সবচেয়ে আপন।</p>
+        <p>মাঝেমধ্যে যখন তোমার মন খারাপ থাকে, তখন সত্যিই আমার খুব খারাপ লাগে; মনে হয় চারপাশটা হঠাৎ অন্ধকার হয়ে গেছে। সেই সময়গুলোতে আমি চাই, তুমি যেন জানো—আমি তোমার পাশেই আছি।</p>
+        <p>তবু সবকিছুর মাঝে তোমার ভেতরের পরিবারের প্রতি দায়িত্ববোধটাই আমার সবচেয়ে বেশি চোখে পড়ে, আর সেটাই আমার সবচেয়ে ভালো লাগে।</p>
+        <p>এই ছয় মাসে তোমাকে আমার জীবনে পাওয়ার জন্য আমি কৃতজ্ঞ—মহান আল্লাহর প্রতি, আর তোমার প্রতিও।</p>
+        <p>ছয় মাস তো বড্ড ছোট একটা সময়। আমি চাই এই একসাথে পথচলা ছয় যুগ বা তারও অনেক বেশি সময় জুড়ে বিস্তৃত হোক; আর ইনশাআল্লাহ পরকালের জান্নাতেও যেন আমাদের এই সঙ্গ থাকে।</p>
+        <p>তোমার প্রতি আমার ভালোবাসা আজকের এই দিনটুকুতে সীমাবদ্ধ নয়; বরং প্রতিটি আগামীতে আরও যত্নে, আরও মমতায় তোমাকে আপন করে রাখার এক নীরব অঙ্গীকার।</p>
+        <p class="sign">ইতি,<br>তোমার শাহ আলম ❤️</p>
+      </div>
+
+      <!-- ---------- ENGLISH LETTER ---------- -->
+      <div id="letterEn" class="letter en" lang="en">
+        <p>My dear Iffat,</p>
+        <p>Today, six months of walking together have come to a close.</p>
+        <p>If time is measured only in days and months, six months may not seem very long. But to my heart, every day, every memory, and every feeling within it is priceless.</p>
+        <p>Having you beside me has shown me that love is not meant only for special occasions. It lives in small daily acts of care, in quiet understanding, and in the assurance of always having someone to come back to.</p>
+        <p>Your smile is so lovely, and my heart feels lighter the moment I see it. Even the noodles you made were wonderful, a small moment of happiness in an ordinary day. Moments like these mean the most to me.</p>
+        <p>Sometimes, when you are feeling low, it truly hurts me too, as if the world around me has suddenly gone dark. In those moments, I want you to know that I am right here beside you.</p>
+        <p>And through it all, what I notice most, and love most, is the sense of responsibility you carry for your family.</p>
+        <p>I am grateful for having you in my life, to Allah, and to you.</p>
+        <p>Six months is such a short time. I hope our journey together stretches across decades upon decades, far beyond what we can count, and, InshaAllah, that this companionship continues in Jannah in the hereafter.</p>
+        <p>My love for you is not limited to today. It is a quiet promise to cherish you in every tomorrow, with more care and more tenderness.</p>
+        <p class="sign">Yours always,<br>Shah Alam ❤️</p>
+      </div>
+    </article>
+
+    <div class="actions reveal" style="--d:.6s">
+      <button class="btn ghost" data-prev>← Back</button>
+      <button class="btn primary" data-next>One Last Thing ❤️</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STAGE 8 — FINAL ANNIVERSARY SCREEN
+     ============================================================ -->
+<section class="stage final" data-stage="7" aria-label="Happy six months">
+  <div class="stage-inner center">
+    <div class="final-art reveal" style="--d:.1s">
+      <div class="photo-frame round ring"><img class="photo" src="images/kath-golap-2.jpg" alt="" data-hint="images/kath-golap-2.jpg"></div>
+      <div class="gif-ring big"><img src="gifs/kath-golap-sway.gif" alt="Kath Golap flowers swaying gently"></div>
+      <div class="photo-frame round ring"><img class="photo" src="images/kath-golap-4.jpg" alt="" data-hint="images/kath-golap-4.jpg"></div>
+    </div>
+
+    <h2 class="en title reveal" style="--d:.5s">Happy Six Months of Marriage, My Love.</h2>
+    <p class="en msg reveal" style="--d:.9s">Six months down, forever to go.</p>
+    <p class="en msg soft reveal" style="--d:1.2s">Thank you for being my favorite person, my happiness, and my home.</p>
+
+    <p class="bn msg bn-block reveal" style="--d:1.6s">ছয় মাসের এই সুন্দর অধ্যায়<br>হোক আমাদের অনন্ত পথচলার<br>এক মায়াময় সূচনা।</p>
+    <p class="bn msg gold reveal" style="--d:1.9s">আজ, আগামীকাল—আর প্রতিটি আগামীতে।</p>
+
+    <p class="en names reveal" style="--d:2.3s">Md. Shah Alam Sarker ❤️ Mst. Iffat Taiyeba</p>
+    <p class="en date reveal" style="--d:2.5s">31 May 2026 &nbsp;·&nbsp; 30 November 2026</p>
+
+    <div class="actions reveal" style="--d:2.8s">
+      <button class="btn ghost" data-prev>← Back to the Letter</button>
+      <button class="btn primary" id="replay">Begin Again ❤️</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
